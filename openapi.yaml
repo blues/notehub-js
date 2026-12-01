@@ -5459,13 +5459,6 @@ components:
       required: true
       schema:
         type: string
-    repositoryKey:
-      description: The repository key (`password` from `CreateRepository`). Not needed if you have a role in its projects.
-      in: header
-      name: X-Repository-Key
-      required: false
-      schema:
-        type: string
     repositoryUIDParam:
       description: Repository UID, e.g. `repo:2606f411-dea6-44a0-9743-1130f57d77d8`. List with `GetRepositories`.
       in: path
@@ -6156,16 +6149,10 @@ components:
         name:
           description: Repository name.
           type: string
-        password:
-          description: The repository key, for `X-Repository-Key` and as the database password. Returned only here, never to a scoped token.
-          type: string
         project_uids:
           $ref: '#/components/schemas/AppUIDList'
         uid:
           description: Repository UID, e.g. `repo:2606f411-dea6-44a0-9743-1130f57d77d8`.
-          type: string
-        user:
-          description: Read-only database user that goes with `password`.
           type: string
     CurrentFirmware:
       type: object
@@ -8542,8 +8529,7 @@ components:
         ttl_seconds:
           description: |
             Requested credential lifetime in seconds. Clamped server-side to
-            [60, 3600], or to [60, 900] for a scoped token. Defaults to 900
-            (15 minutes) if omitted.
+            [60, 900]. Defaults to 900 (15 minutes) if omitted.
           type: integer
           format: int32
           default: 900
