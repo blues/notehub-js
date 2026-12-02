@@ -50,6 +50,7 @@
     "sinon": "7.5.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "AGENTS.md"
   ]
 }

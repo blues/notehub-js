@@ -13,6 +13,7 @@ to [npm](https://www.npmjs.com/package/@blues-inc/notehub-js) for ease of use in
   - [Installation](#installation)
   - [Sample Code](#sample-code)
   - [Further Library Documentation \& Code Examples](#further-library-documentation--code-examples)
+  - [Using with AI coding agents](#using-with-ai-coding-agents)
   - [Project Structure](#project-structure)
     - [High Level Project Overview](#high-level-project-overview)
     - [Root Folder](#root-folder)
@@ -127,6 +128,29 @@ Each API (device, event, fleet, etc.) had a `.md` file displaying:
 - A sample return type from a particular method,
 - Required authorization to access the method.
 
+## Using with AI coding agents
+
+[AGENTS.md](AGENTS.md) tells AI coding agents how to use this SDK: setup,
+authentication, the common calls, and mistakes to avoid. Agents don't read a
+dependency's instruction files on their own, so add this line to your project's
+`AGENTS.md`:
+
+    Before writing code that uses the Notehub API, follow @node_modules/@blues-inc/notehub-js/AGENTS.md
+
+`node_modules/@blues-inc/notehub-js/AGENTS.md` is where npm puts the file,
+relative to your project's root. In a monorepo where the package is installed
+in a subfolder, add that folder to the path.
+
+Claude Code loads the file when the session starts. Codex, Cursor and GitHub
+Copilot see the line as an instruction to read the file. If your project also
+has a `CLAUDE.md`, Claude Code reads it instead of `AGENTS.md`, so make sure it
+contains the line `@AGENTS.md`.
+
+To work with a project's devices and events from your agent, connect the
+[Notehub MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/notehub-mcp/).
+For Blues docs, also connect the
+[Blues Expert MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/blues-expert-mcp/).
+
 ## Project Structure
 
 As this project is partially generated via the OpenAPI Generator tool, it has a rather unique structure and some important files to be aware of.
@@ -161,6 +185,7 @@ As this project is partially generated via the OpenAPI Generator tool, it has a 
 ├── openapi.yaml
 ├── openapi.filtered.yaml
 ├── config.json
+├── AGENTS.md
 ├── README.md
 └── package.json
 ```
@@ -192,6 +217,8 @@ Files and folders to be aware of in the root of the project.
 > ```
 
 - The [`config.json`](config.json) file is a configuration file of additional properties used by the OpenAPI Generator and its JavaScript library template to define certain variables like license type, project name, project version, etc.
+
+- The [`AGENTS.md`](AGENTS.md) file tells AI coding agents how to use the published library. It is hand-written. `generateDocs` copies it to `src/AGENTS.md`, and the package's `files` list in [`libTemplate/libraries/javascript/package.mustache`](libTemplate/libraries/javascript/package.mustache) includes it, so it is installed at `node_modules/@blues-inc/notehub-js/AGENTS.md`. Edit only the root copy.
 
 - The [`.husky/`](.husky/) folder is a set of pre-commit hooks that [Husky](https://typicode.github.io/husky/#/) runs on all files staged for commit to GitHub. It currently runs them through our [Prettier](https://prettier.io/) file formatting tool via the [pretty-quick](https://www.npmjs.com/package/pretty-quick) npm library.
 
