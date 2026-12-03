@@ -127,6 +127,29 @@ api.getAlerts(projectOrProductUID, opts).then(
 );
 ```
 
+## Using with AI coding agents
+
+[AGENTS.md](https://github.com/blues/notehub-js/blob/main/AGENTS.md) tells AI
+coding agents how to use this SDK: setup, authentication, the common calls, and
+mistakes to avoid. Agents don't read a dependency's instruction files on their
+own, so add this line to your project's `AGENTS.md`:
+
+    Before writing code that uses the Notehub API, follow @node_modules/@blues-inc/notehub-js/AGENTS.md
+
+`node_modules/@blues-inc/notehub-js/AGENTS.md` is where npm puts the file,
+relative to your project's root. In a monorepo where the package is installed
+in a subfolder, add that folder to the path.
+
+Claude Code loads the file when the session starts. Codex, Cursor and GitHub
+Copilot see the line as an instruction to read the file. If your project also
+has a `CLAUDE.md`, Claude Code reads it instead of `AGENTS.md`, so make sure it
+contains the line `@AGENTS.md`.
+
+To work with a project's devices and events from your agent, connect the
+[Notehub MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/notehub-mcp/).
+For Blues docs, also connect the
+[Blues Expert MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/blues-expert-mcp/).
+
 ## Documentation for API Endpoints
 
 All URIs are relative to *https://api.notefile.net*

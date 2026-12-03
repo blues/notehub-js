@@ -132,3 +132,6 @@ dist
 
 # MacOS files
 .DS_Store
+
+# Copied from the root AGENTS.md by generateDocs and the publish workflow
+/src/AGENTS.md
