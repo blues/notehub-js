@@ -218,7 +218,7 @@ Files and folders to be aware of in the root of the project.
 
 - The [`config.json`](config.json) file is a configuration file of additional properties used by the OpenAPI Generator and its JavaScript library template to define certain variables like license type, project name, project version, etc.
 
-- The [`AGENTS.md`](AGENTS.md) file tells AI coding agents how to use the published library. It is hand-written. `generateDocs` copies it to `src/AGENTS.md`, and the package's `files` list in [`libTemplate/libraries/javascript/package.mustache`](libTemplate/libraries/javascript/package.mustache) includes it, so it is installed at `node_modules/@blues-inc/notehub-js/AGENTS.md`. Edit only the root copy.
+- The [`AGENTS.md`](AGENTS.md) file tells AI coding agents how to use the published library. It is hand-written. `generateDocs` and the publish workflow copy it to `src/AGENTS.md`, which git ignores, and the package's `files` list in [`libTemplate/libraries/javascript/package.mustache`](libTemplate/libraries/javascript/package.mustache) includes it, so it is installed at `node_modules/@blues-inc/notehub-js/AGENTS.md`. Edit only the root copy.
 
 - The [`.husky/`](.husky/) folder is a set of pre-commit hooks that [Husky](https://typicode.github.io/husky/#/) runs on all files staged for commit to GitHub. It currently runs them through our [Prettier](https://prettier.io/) file formatting tool via the [pretty-quick](https://www.npmjs.com/package/pretty-quick) npm library.
 

@@ -32,5 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Copy AGENTS.md into the package
+        run: cp ../AGENTS.md AGENTS.md
+
       - name: Publish to npm
         run: npm publish --provenance --access public
