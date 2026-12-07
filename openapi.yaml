@@ -4652,8 +4652,9 @@ paths:
       summary: Get event usage
       description: |
         Count a project's events per day, week or month, by device, fleet or the whole project,
-        optionally per notefile. Summaries lag; with `period=day` and no `endDate`, the latest day is
-        filled in from recent events unless `skipRecentData` is true.
+        optionally per notefile. Returns only UTC days, weeks (from Monday) or months starting at or
+        after `startDate` and by `endDate`. Summaries lag; with `period=day` and no `endDate`, the
+        latest day is filled in from recent events unless `skipRecentData` is true.
 
         Returns 400 if `startDate` is after `endDate`.
       parameters:
@@ -4730,8 +4731,9 @@ paths:
       summary: Get route log usage
       description: |
         Count a project's attempts to send events to routes per day, week or month, by route or for the
-        whole project. If there are more data points than `limit`, the rest are dropped and `truncated`
-        is true.
+        whole project. Returns only UTC days, weeks (from Monday) or months starting at or after
+        `startDate` and by `endDate`. If there are more data points than `limit`, the rest are dropped
+        and `truncated` is true.
       parameters:
         - $ref: '#/components/parameters/projectOrProductUIDParam'
         - $ref: '#/components/parameters/startDateParam'
@@ -4783,7 +4785,9 @@ paths:
       summary: Get session usage
       description: |
         Count a project's device sessions per day, week or month, by device, fleet or the whole project.
-        If there are more data points than `limit`, the rest are dropped and `truncated` is true.
+        Returns only UTC days, weeks (from Monday) or months starting at or after `startDate` and by
+        `endDate`. If there are more data points than `limit`, the rest are dropped and `truncated` is
+        true.
 
         Returns 400 if `startDate` is after `endDate`.
       parameters:
