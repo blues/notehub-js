@@ -6753,7 +6753,7 @@ components:
           type: string
         bars:
           type: integer
-          format: int
+          format: int32
         bearer:
           type: string
         bssid:
@@ -6830,13 +6830,13 @@ components:
           type: string
         rsrp:
           type: integer
-          format: int
+          format: int32
         rsrq:
           type: integer
-          format: int
+          format: int32
         rssi:
           type: integer
-          format: int
+          format: int32
         scan:
           type: string
           format: byte
@@ -6853,7 +6853,7 @@ components:
           format: int64
         sinr:
           type: integer
-          format: int
+          format: int32
         sn:
           description: Device Serial Number
           type: string
@@ -8243,7 +8243,7 @@ components:
         label:
           description: Route name.
           type: string
-          default: success route
+          example: success route
         modified:
           description: When the route was last changed.
           type: string
@@ -8252,11 +8252,11 @@ components:
         type:
           description: Route type; see `NotehubRoute.type`.
           type: string
-          default: http
+          example: http
         uid:
           description: RouteUID.
           type: string
-          default: route:8d65a087d5d290ce5bdf03aeff2becc0
+          example: route:8d65a087d5d290ce5bdf03aeff2becc0
     OAuth2Error:
       type: object
       properties:
@@ -8586,7 +8586,6 @@ components:
         - developer
         - viewer
         - support
-        - null
       nullable: true
     RouteLog:
       type: object
@@ -8772,7 +8771,6 @@ components:
           format: date-time
       required:
         - type
-        - updatedAt
     SimUsage:
       type: object
       properties:
@@ -10063,8 +10061,6 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/Monitor'
-            required:
-              - monitors
     NoteResponse:
       description: The response body from a note endpoint.
       content:
