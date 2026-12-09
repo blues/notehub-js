@@ -2253,8 +2253,8 @@ paths:
         With no filters, that is every device in the project. `update` sets each device's `_fw` or
         `_fwc` variable to `filename`.
 
-        Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and can
-        return 400 if a matching device already has an update in progress.
+        Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and 400
+        if any matching device already has an update in progress.
       parameters:
         - $ref: '#/components/parameters/projectOrProductUIDParam'
         - $ref: '#/components/parameters/firmwareTypeParam'
