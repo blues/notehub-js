@@ -585,67 +585,6 @@ paths:
       x-custom-attributes:
         permission: create
         resource: blues:resources:app:APPSERIAL:notes
-  /v1/products/{productUID}/webhooks/{webhookUID}/settings:
-    get:
-      operationId: GetWebhookSettingsByProduct
-      summary: Get a webhook by ProductUID
-      description: |
-        Get one webhook's settings, like `GetWebhook`, but addressed by ProductUID instead of the
-        project.
-
-        Requires the Owner or Developer role. Returns 500, not 404, if the webhook doesn't exist.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      responses:
-        '200':
-          description: Webhook settings retrieved successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WebhookSettings'
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
-    put:
-      operationId: UpdateWebhookSettingsByProduct
-      summary: Update a webhook by ProductUID
-      description: |
-        Replace a webhook's settings, like `UpdateWebhook`, but addressed by ProductUID. Creates the
-        webhook if it doesn't exist.
-
-        Requires the Owner or Developer role. Returns 400 if the ID has characters other than letters, digits, `-` and
-        `_`.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            example:
-              disabled: false
-              transform: '{"device":body.end_device_ids.dev_eui,"sn":body.end_device_ids.device_id,"body":body.uplink_message.decoded_payload,"details":body}'
-            schema:
-              $ref: '#/components/schemas/WebhookSettings'
-      responses:
-        '200':
-          description: Webhook settings updated successfully
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
   /v1/projects:
     get:
       operationId: GetProjects
