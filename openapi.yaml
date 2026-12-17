@@ -390,6 +390,78 @@ paths:
         - device
       x-custom-attributes:
         permission: update
+  /v1/products/{productUID}/devices/{deviceUID}/webhook-event:
+    post:
+      operationId: CreateLegacyWebhookEvent
+      summary: Add a note-shaped event from a device (legacy)
+      description: |
+        Legacy: add an event from a device, adding the device to the project if it's new. The body
+        is note-shaped: `file`, `body`, an optional base64 `payload`, and other event fields such as
+        `when` and `sn`. No webhook transform applies. New integrations should use
+        `CreateWebhookDeviceEventByProduct`.
+
+        Requires the Owner or Developer role. Returns 400 if there's no `body` or `payload`.
+      parameters:
+        - $ref: '#/components/parameters/productUIDParam'
+        - $ref: '#/components/parameters/deviceUIDParam'
+      requestBody:
+        description: A Note-shaped event. Typically contains the notefile name (file), a JSON body, and an optional base64-encoded payload, but any additional Note fields (e.g. when, sn, where_lat, where_lon) are accepted and honored.
+        required: true
+        content:
+          application/json:
+            example:
+              body:
+                key: value
+              file: data.qo
+              payload: SGVsbG8sIFdvcmxkIQ==
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Event created successfully
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+      security:
+        - personalAccessToken: []
+      tags:
+        - webhook
+      x-custom-attributes:
+        permission: create
+        resource: blues:resources:app:APPSERIAL:notes
+  /v1/products/{productUID}/devices/{deviceUID}/webhook-session:
+    put:
+      operationId: UpdateLegacyWebhookSession
+      summary: Open or close a webhook device's session (legacy)
+      description: |
+        Legacy: open, update or close a webhook device's session, adding the device if it's new.
+        The body is a session: set `why_session_opened` to open one, `why_session_closed` to close
+        it, both to close and reopen, or neither to update the open session.
+
+        Requires the Owner or Developer role. Returns 400 when updating with no session open.
+      parameters:
+        - $ref: '#/components/parameters/productUIDParam'
+        - $ref: '#/components/parameters/deviceUIDParam'
+      requestBody:
+        description: Session fields, such as `why_session_opened`, `why_session_closed` and signal or location values.
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Webhook session updated successfully
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+      security:
+        - personalAccessToken: []
+      tags:
+        - webhook
+      x-custom-attributes:
+        permission: create
+        resource: blues:resources:app:APPSERIAL:notes
   /v1/products/{productUID}/ext-devices/{deviceUID}/event:
     post:
       operationId: CreateEventExtDevice
