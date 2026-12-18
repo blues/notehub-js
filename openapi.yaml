@@ -657,67 +657,6 @@ paths:
       x-custom-attributes:
         permission: create
         resource: blues:resources:app:APPSERIAL:notes
-  /v1/products/{productUID}/webhooks/{webhookUID}/settings:
-    get:
-      operationId: GetWebhookSettingsByProduct
-      summary: Get a webhook by ProductUID
-      description: |
-        Get one webhook's settings, like `GetWebhook`, but addressed by ProductUID instead of the
-        project.
-
-        Requires the Owner or Developer role. Returns 500, not 404, if the webhook doesn't exist.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      responses:
-        '200':
-          description: Webhook settings retrieved successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WebhookSettings'
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
-    put:
-      operationId: UpdateWebhookSettingsByProduct
-      summary: Update a webhook by ProductUID
-      description: |
-        Replace a webhook's settings, like `UpdateWebhook`, but addressed by ProductUID. Creates the
-        webhook if it doesn't exist.
-
-        Requires the Owner or Developer role. Returns 400 if the ID has characters other than letters, digits, `-` and
-        `_`.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            example:
-              disabled: false
-              transform: '{"device":body.end_device_ids.dev_eui,"sn":body.end_device_ids.device_id,"body":body.uplink_message.decoded_payload,"details":body}'
-            schema:
-              $ref: '#/components/schemas/WebhookSettings'
-      responses:
-        '200':
-          description: Webhook settings updated successfully
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
   /v1/projects:
     get:
       operationId: GetProjects
@@ -1082,6 +1021,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/devices/{deviceUID}:
     delete:
@@ -1126,6 +1066,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
@@ -1425,6 +1366,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:notefiles
   /v1/projects/{projectOrProductUID}/devices/{deviceUID}/fleets:
     delete:
@@ -1481,6 +1423,7 @@ paths:
         - project
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
@@ -1571,6 +1514,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/devices/{deviceUID}/journeys:
     get:
@@ -1730,6 +1674,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/devices/{deviceUID}/notefiles/{notefileID}:
     post:
@@ -1817,6 +1762,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:notefiles
     post:
       operationId: AddQiNote
@@ -1929,6 +1875,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:notes
     post:
       operationId: AddDbNote
@@ -2143,6 +2090,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/devices/{deviceUID}/signal:
     post:
@@ -2253,8 +2201,8 @@ paths:
         With no filters, that is every device in the project. `update` sets each device's `_fw` or
         `_fwc` variable to `filename`.
 
-        Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and can
-        return 400 if a matching device already has an update in progress.
+        Requires the Owner or Developer role. `update` returns 404 if the file isn't found, and 400
+        if any matching device already has an update in progress.
       parameters:
         - $ref: '#/components/parameters/projectOrProductUIDParam'
         - $ref: '#/components/parameters/firmwareTypeParam'
@@ -2531,6 +2479,7 @@ paths:
         - event
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:events
   /v1/projects/{projectOrProductUID}/events/{eventUID}/route-logs:
     get:
@@ -2787,6 +2736,7 @@ paths:
         - project
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:fleets
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
@@ -2876,6 +2826,7 @@ paths:
         - project
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:fleets
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
@@ -2972,6 +2923,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/fleets/{fleetUID}/environment_hierarchy:
     get:
@@ -3127,6 +3079,7 @@ paths:
         - event
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:events
   /v1/projects/{projectOrProductUID}/global-transformation:
     post:
@@ -3683,6 +3636,7 @@ paths:
         - project
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:products
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
@@ -3894,8 +3848,7 @@ paths:
       operationId: DeleteRoute
       summary: Delete a route
       description: |
-        Delete a route so it stops sending events. To pause it instead, set `disabled` with
-        `UpdateRoute`.
+        Delete a route so it stops sending events.
 
         Requires the Owner or Developer role.
       parameters:
@@ -3962,8 +3915,14 @@ paths:
       operationId: UpdateRoute
       summary: Update a route
       description: |
-        Change a route's settings. Fields you leave out keep their values, and a secret sent back
-        as `(omitted)` is kept, but leaving out `notes` clears it.
+        Replace a route's settings with what `GetRoute` returns, with the fields you send merged
+        over it. `false`, `0`, `""` and `[]` are ignored, so this can't re-enable a route or clear a
+        value or list; but leaving out `notes` clears it. A secret sent back as `(omitted)` is kept,
+        except Slack's.
+
+        Every update resets settings the API doesn't show: auto-retry, denied fleets, Basic auth
+        credentials, proxy caching, and the transform on Slack and S3 routes. A route sending from
+        no fleets starts sending from all of them unless you send a non-empty `fleets`.
 
         Requires the Owner or Developer role. Returns 404 if the route doesn't exist, and 400 for
         invalid settings.
@@ -4100,6 +4059,7 @@ paths:
         - project
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:settings
   /v1/projects/{projectOrProductUID}/secrets:
     get:
@@ -4251,6 +4211,7 @@ paths:
         - device
       x-custom-attributes:
         permission: read
+        public-read: signed-in
         resource: blues:resources:app:APPSERIAL:devices
   /v1/projects/{projectOrProductUID}/skills:
     get:
@@ -4652,8 +4613,9 @@ paths:
       summary: Get event usage
       description: |
         Count a project's events per day, week or month, by device, fleet or the whole project,
-        optionally per notefile. Summaries lag; with `period=day` and no `endDate`, the latest day is
-        filled in from recent events unless `skipRecentData` is true.
+        optionally per notefile. Returns only UTC days, weeks (from Monday) or months starting at or
+        after `startDate` and by `endDate`. Summaries lag; with `period=day` and no `endDate`, the
+        latest day is filled in from recent events unless `skipRecentData` is true.
 
         Returns 400 if `startDate` is after `endDate`.
       parameters:
@@ -4730,8 +4692,9 @@ paths:
       summary: Get route log usage
       description: |
         Count a project's attempts to send events to routes per day, week or month, by route or for the
-        whole project. If there are more data points than `limit`, the rest are dropped and `truncated`
-        is true.
+        whole project. Returns only UTC days, weeks (from Monday) or months starting at or after
+        `startDate` and by `endDate`. If there are more data points than `limit`, the rest are dropped
+        and `truncated` is true.
       parameters:
         - $ref: '#/components/parameters/projectOrProductUIDParam'
         - $ref: '#/components/parameters/startDateParam'
@@ -4783,7 +4746,9 @@ paths:
       summary: Get session usage
       description: |
         Count a project's device sessions per day, week or month, by device, fleet or the whole project.
-        If there are more data points than `limit`, the rest are dropped and `truncated` is true.
+        Returns only UTC days, weeks (from Monday) or months starting at or after `startDate` and by
+        `endDate`. If there are more data points than `limit`, the rest are dropped and `truncated` is
+        true.
 
         Returns 400 if `startDate` is after `endDate`.
       parameters:
@@ -4993,8 +4958,7 @@ components:
       schema:
         type: string
     cursorParam:
-      description: |
-        If supplied, results are returned in ascending order of modification time. A cursor is a timestamp: Unix epoch microseconds (UTC), optionally followed by `.N`. To start at a time, pass the bare microsecond value (inclusive; e.g. now minus 30 days); 0 starts from the beginning. To resume, pass next_cursor (or X-Next-Cursor) back unchanged; `.N` is the serial of the last row read at that microsecond, so nothing repeats or is skipped.
+      description: Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped.
       in: query
       name: cursor
       required: false
@@ -5104,6 +5068,7 @@ components:
       schema:
         type: string
     deviceTagsParam:
+      description: Device tags to filter by. Repeat for more than one.
       in: query
       name: deviceTags
       required: false
@@ -5112,6 +5077,7 @@ components:
         items:
           type: string
     deviceUIDParam:
+      description: DeviceUID, e.g. `dev:864475040509284`. List with `GetDevices`.
       example: dev:000000000000000
       in: path
       name: deviceUID
@@ -5119,7 +5085,7 @@ components:
       schema:
         type: string
     deviceUIDParamQuery:
-      description: A DeviceUID.
+      description: DeviceUIDs to filter by. Device and DFU calls match substrings, any case.
       explode: true
       in: query
       name: deviceUID
@@ -5256,18 +5222,21 @@ components:
           type: string
       style: form
     fleetUIDParam:
+      description: FleetUID, e.g. `fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d`. List with `GetFleets`.
       in: path
       name: fleetUID
       required: true
       schema:
         type: string
     fleetUIDQueryParam:
+      description: Limit results to this fleet (FleetUID).
       in: query
       name: fleetUID
       required: false
       schema:
         type: string
     fleetUIDsParam:
+      description: FleetUIDs to filter by. Repeat for more than one.
       in: query
       name: fleetUIDs
       required: false
@@ -5276,6 +5245,7 @@ components:
         items:
           type: string
     fleetUIDsQueryParam:
+      description: Return only devices in these fleets (FleetUIDs). Repeat for more than one.
       in: query
       name: fleetUID
       required: false
@@ -5298,7 +5268,7 @@ components:
           - json
           - csv
     hostFirmwareParam:
-      description: Host firmware filter. Matches any value containing the filter text. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: Host firmware version substring. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: hostFirmware
@@ -5327,7 +5297,7 @@ components:
         default: 1000
         minimum: 1
     locationParam:
-      description: Location filter. Matches any value containing the filter text. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: Location substring. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: location
@@ -5369,7 +5339,7 @@ components:
       schema:
         type: boolean
     notecardFirmwareParam:
-      description: Firmware version filter. Matches any value containing the filter text. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: Notecard firmware substring. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: notecardFirmware
@@ -5402,6 +5372,7 @@ components:
       schema:
         type: string
     pageNumParam:
+      description: Page number, starting at 1. Can't be combined with `cursor`.
       in: query
       name: pageNum
       required: false
@@ -5411,6 +5382,7 @@ components:
         default: 1
         minimum: 1
     pageSizeParam:
+      description: How many results to return per page.
       in: query
       name: pageSize
       required: false
@@ -5427,6 +5399,7 @@ components:
       schema:
         type: string
     productUIDParam:
+      description: ProductUID, e.g. `com.blues.bridge:sensors`. List with `GetProducts`.
       example: com.blues.bridge:sensors
       in: path
       name: productUID
@@ -5434,7 +5407,7 @@ components:
       schema:
         type: string
     productUIDQueryParam:
-      description: ProductUID filter. Matches any value containing the filter text, case-insensitive. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: ProductUID substring, any case. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: productUID
@@ -5445,6 +5418,7 @@ components:
           type: string
       style: form
     projectOrProductUIDParam:
+      description: ProjectUID, e.g. `app:2606f411-dea6-44a0-9743-1130f57d77d8`, or one of the project's ProductUIDs.
       example: app:2606f411-dea6-44a0-9743-1130f57d77d8
       in: path
       name: projectOrProductUID
@@ -5457,13 +5431,6 @@ components:
       in: path
       name: reportUID
       required: true
-      schema:
-        type: string
-    repositoryKey:
-      description: The repository key (`password` from `CreateRepository`). Not needed if you have a role in its projects.
-      in: header
-      name: X-Repository-Key
-      required: false
       schema:
         type: string
     repositoryUIDParam:
@@ -5577,7 +5544,7 @@ components:
           type: string
       style: form
     serialNumberParam:
-      description: Serial number filter. Matches any value containing the filter text. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: Serial number substring. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: serialNumber
@@ -5607,7 +5574,7 @@ components:
       schema:
         type: string
     skuParam:
-      description: SKU filter. Matches any value containing the filter text. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally.
+      description: SKU substring. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: sku
@@ -5618,6 +5585,7 @@ components:
           type: string
       style: form
     sortByParam:
+      description: Field to sort results by.
       in: query
       name: sortBy
       required: false
@@ -5635,6 +5603,7 @@ components:
           - triangulated_location
           - best_location
     sortOrderParam:
+      description: 'Sort direction: `asc` or `desc`.'
       in: query
       name: sortOrder
       required: false
@@ -5662,7 +5631,7 @@ components:
       schema:
         type: boolean
     tagParam:
-      description: Tag filter. Matches the whole tag, case-insensitive. Use `*` as a wildcard and `\*` to match a literal `*`; all other characters, including `%` and `_`, match literally. For example, `51*` matches tags starting with `51`.
+      description: Whole tag, any case. `*` is a wildcard and `\*` a literal `*`; `%` and `_` are literal.
       explode: true
       in: query
       name: tag
@@ -5706,12 +5675,12 @@ components:
         type: string
     webhookUIDParam:
       description: Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+      example: ttn-uplink
       in: path
       name: webhookUID
       required: true
       schema:
         type: string
-        example: ttn-uplink
     XAuthTokenHeader:
       description: The device's PIN, used instead of an API token.
       in: header
@@ -5747,6 +5716,7 @@ components:
           type: integer
           format: int64
         data:
+          description: Readings recorded while the alert was open (for usage monitors, the latest total). Empty unless `aggregate_function` is `none`.
           type: array
           items:
             properties:
@@ -5797,6 +5767,7 @@ components:
           description: MonitorUID
           type: string
         notifications:
+          description: The notifications sent for the alert.
           type: array
           items:
             properties:
@@ -5872,41 +5843,53 @@ components:
       type: object
       properties:
         access_key_id:
+          description: AWS access key ID. Required for `*-with-access-key` and `aws-iot-analytics`.
           type: string
         access_key_secret:
+          description: AWS secret access key for `access_key_id`. Required with it. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         channel:
+          description: AWS IoT Analytics channel name; placeholders are filled in per event. Required for `aws-iot-analytics`.
           type: string
         disable_http_headers:
+          description: Has no effect for this route type.
           type: boolean
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         http_headers:
+          description: Has no effect for this route type.
           type: object
           additionalProperties:
             type: string
         message_deduplication_id:
+          description: SQS FIFO message deduplication ID; placeholders are filled in per event. Optional.
           type: string
         message_group_id:
+          description: SQS FIFO message group ID; placeholders such as `[device]` are filled in per event. Required for `aws-sqs-fifo` types.
           type: string
         region:
+          description: AWS region used to sign requests, e.g. `us-east-1`. Required for `*-with-access-key`, `aws-sqs-with-role` and `aws-iot-analytics`.
           type: string
         role_arn:
-          description: IAM Role ARN for role-based authentication via STS AssumeRole
+          description: ARN of the IAM role Notehub assumes to send to SQS; trust the account and external ID from `GetAWSRoleConfig`. Required for `aws-sqs-with-role`.
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Lambda or API Gateway URL, or SQS queue URL. Required, except for `aws-iot-analytics`, which ignores it.
           type: string
           format: uri
       additionalProperties: false
@@ -5916,24 +5899,31 @@ components:
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         functions_key_secret:
+          description: Function key, sent in `x-functions-key`. Required for `azure-function-with-key`. Returned as `(omitted)`; send that to keep it.
           type: string
         sas_policy_key:
+          description: Key for `sas_policy_name`, used to sign each request. Required for the SAS type. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         sas_policy_name:
+          description: Service Bus shared access policy name. Required for `azure-service-bus-with-sas-token`.
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Azure Function URL, or for `azure-service-bus-with-sas-token` the send URL `https://<namespace>.servicebus.windows.net/<queue>/messages`. Required.
           type: string
           format: uri
       additionalProperties: false
@@ -5966,6 +5956,7 @@ components:
       type: object
       properties:
         comment:
+          description: Optional free-form note.
           type: string
         connectivity_assurance_disable:
           description: Disable connectivity assurance for the device
@@ -6022,10 +6013,12 @@ components:
       type: object
       properties:
         name:
+          description: Organization name.
           type: string
         role:
           $ref: '#/components/schemas/BillingAccountRole'
         uid:
+          description: Organization UID.
           type: string
       required:
         - uid
@@ -6039,20 +6032,25 @@ components:
         - project_creator
         - billing_member
     BlynkRoute:
+      description: Settings for a Blynk route. Each device needs a `blynk_device_token` environment variable.
       type: object
       properties:
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         region:
+          description: 'Blynk server region: `<region>` in `https://<region>.blynk.cloud`. Required.'
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
@@ -6107,12 +6105,16 @@ components:
       type: object
       properties:
         email:
+          description: Contact's email address.
           type: string
         name:
+          description: Contact's name.
           type: string
         organization:
+          description: Contact's organization.
           type: string
         role:
+          description: Contact's role or job title.
           type: string
       nullable: true
     CreateMonitor:
@@ -6156,16 +6158,10 @@ components:
         name:
           description: Repository name.
           type: string
-        password:
-          description: The repository key, for `X-Repository-Key` and as the database password. Returned only here, never to a scoped token.
-          type: string
         project_uids:
           $ref: '#/components/schemas/AppUIDList'
         uid:
           description: Repository UID, e.g. `repo:2606f411-dea6-44a0-9743-1130f57d77d8`.
-          type: string
-        user:
-          description: Read-only database user that goes with `password`.
           type: string
     CurrentFirmware:
       type: object
@@ -6251,6 +6247,10 @@ components:
           description: Status message
           type: string
         type:
+          description: |
+            Which firmware this is.
+            - `card`: the Notecard's firmware
+            - `user`: the host's firmware
           type: string
           enum:
             - card
@@ -6273,6 +6273,7 @@ components:
     DataSet:
       properties:
         fields:
+          description: The dataset's columns.
           type: array
           items:
             $ref: '#/components/schemas/DataSetField'
@@ -6369,26 +6370,32 @@ components:
       type: object
       properties:
         disable_http_headers:
+          description: Has no effect for this route type.
           type: boolean
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         http_headers:
+          description: Has no effect for this route type.
           type: object
           additionalProperties:
             type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Datacake HTTP endpoint URL that events are POSTed to. Required.
           type: string
           format: uri
       additionalProperties: false
@@ -6466,6 +6473,7 @@ components:
       type: object
       properties:
         descriptions:
+          description: Metadata for each description record, sorted by name.
           type: array
           items:
             $ref: '#/components/schemas/DescriptionRecord'
@@ -6643,10 +6651,12 @@ components:
       type: object
       properties:
         devices:
+          description: One entry per device.
           type: array
           items:
             $ref: '#/components/schemas/DeviceDfuHistory'
         has_more:
+          description: True if there are more pages.
           type: boolean
           default: false
         next_cursor:
@@ -6728,10 +6738,12 @@ components:
       type: object
       properties:
         devices:
+          description: One entry per device.
           type: array
           items:
             $ref: '#/components/schemas/DeviceDfuStatus'
         has_more:
+          description: True if there are more pages.
           type: boolean
           default: false
         next_cursor:
@@ -6759,13 +6771,17 @@ components:
       type: object
       properties:
         apn:
+          description: Cellular access point name (APN) used for the session.
           type: string
         bars:
+          description: Signal strength in bars, as the Notecard reported it.
           type: integer
-          format: int
+          format: int32
         bearer:
+          description: Type of network connection the Notecard reported.
           type: string
         bssid:
+          description: BSSID of the Wi-Fi access point, for a Wi-Fi session.
           type: string
         cell:
           description: Cell ID where the session originated and quality ("mcc,mnc,lac,cellid")
@@ -6790,18 +6806,23 @@ components:
           items:
             type: string
         hp_cycles_data:
+          description: Number of high-power cycles for data, as of the start of the session.
           type: integer
           format: int64
         hp_cycles_gps:
+          description: Number of high-power cycles for GPS, as of the start of the session.
           type: integer
           format: int64
         hp_cycles_total:
+          description: Number of high-power cycles in total, as of the start of the session.
           type: integer
           format: int64
         hp_secs_data:
+          description: Seconds in high-power mode for data, as of the start of the session.
           type: integer
           format: int64
         hp_secs_gps:
+          description: Seconds in high-power mode for GPS, as of the start of the session.
           type: integer
           format: int64
         hp_secs_total:
@@ -6809,13 +6830,16 @@ components:
           type: integer
           format: int64
         iccid:
+          description: ICCID of the SIM used for the session.
           type: string
         ip:
+          description: IP address the Notecard had during the session.
           type: string
         moved:
           type: integer
           format: int64
         orientation:
+          description: Orientation the Notecard reported, such as `face-up`.
           type: string
         penalty_secs:
           description: Number of seconds in penalty in the prior session
@@ -6824,29 +6848,38 @@ components:
         period:
           $ref: '#/components/schemas/DeviceUsage'
         power_charging:
+          description: True if the Notecard reported that its battery is charging.
           type: boolean
         power_mah:
+          description: Power used, in mAh, as measured by a Mojo.
           type: number
           format: double
         power_primary:
+          description: True if the Notecard reported that it's on its primary power source.
           type: boolean
         power_usb:
+          description: True if the Notecard reported that it's powered over USB.
           type: boolean
         product:
           description: ProductUID
           type: string
         rat:
+          description: Radio access technology the Notecard used, such as LTE-M or NB-IoT.
           type: string
         rsrp:
+          description: Reference signal received power (RSRP) the Notecard reported, in dBm.
           type: integer
-          format: int
+          format: int32
         rsrq:
+          description: Reference signal received quality (RSRQ) the Notecard reported, in dB.
           type: integer
-          format: int
+          format: int32
         rssi:
+          description: Received signal strength indicator (RSSI) the Notecard reported, in dBm.
           type: integer
-          format: int
+          format: int32
         scan:
+          description: Raw results of the Notecard's cell tower and Wi-Fi access point scan, used for triangulation.
           type: string
           format: byte
         session:
@@ -6861,14 +6894,17 @@ components:
           type: integer
           format: int64
         sinr:
+          description: Signal-to-interference-plus-noise ratio (SINR) the Notecard reported, in dB.
           type: integer
-          format: int
+          format: int32
         sn:
           description: Device Serial Number
           type: string
         ssid:
+          description: Name (SSID) of the Wi-Fi network, for a Wi-Fi session.
           type: string
         temp:
+          description: Temperature the Notecard reported, in degrees Celsius.
           type: number
           format: double
         tls:
@@ -6882,10 +6918,13 @@ components:
         tri:
           $ref: '#/components/schemas/TowerLocation'
         triangulate:
+          description: Triangulation data the Notecard sent from its tower and Wi-Fi scan.
           type: object
         usage_actual:
+          description: True if the session's usage figures are actual counts from the device rather than estimates.
           type: boolean
         voltage:
+          description: Supply voltage the Notecard reported, in volts.
           type: number
           format: double
         when:
@@ -6896,16 +6935,21 @@ components:
           description: Open Location Code from last GPS location
           type: string
         where_country:
+          description: Country code for `where_lat` and `where_lon`.
           type: string
         where_lat:
+          description: "Latitude of the Notecard's latest known location: the one it reported when the session opened, or a newer one from a note."
           type: number
           format: double
         where_location:
+          description: Place name for `where_lat` and `where_lon`.
           type: string
         where_lon:
+          description: "Longitude of the Notecard's latest known location: the one it reported when the session opened, or a newer one from a note."
           type: number
           format: double
         where_timezone:
+          description: Time zone for `where_lat` and `where_lon`.
           type: string
         where_when:
           description: Unix timestamp of last GPS location
@@ -6925,12 +6969,14 @@ components:
       type: object
       properties:
         bytes_rcvd:
+          description: Bytes the Notecard received.
           type: integer
           format: int64
         bytes_rcvd_secondary:
           type: integer
           format: int64
         bytes_sent:
+          description: Bytes the Notecard sent.
           type: integer
           format: int64
         bytes_sent_secondary:
@@ -6941,15 +6987,19 @@ components:
           type: integer
           format: int64
         notes_rcvd:
+          description: Number of notes the Notecard received.
           type: integer
           format: int64
         notes_sent:
+          description: Number of notes the Notecard sent.
           type: integer
           format: int64
         sessions_tcp:
+          description: Number of TCP sessions.
           type: integer
           format: int64
         sessions_tls:
+          description: Number of TLS sessions.
           type: integer
           format: int64
         since:
@@ -6977,31 +7027,42 @@ components:
       type: object
       properties:
         app_label:
+          description: Project name, for a project level.
           type: string
         app_uid:
+          description: ProjectUID, for a project level.
           type: string
         children:
+          description: Nodes this one inherits from; its own variables override theirs.
           type: array
           items:
             $ref: '#/components/schemas/EnvTreeJsonNode'
         device_uid:
+          description: DeviceUID, for a device level.
           type: string
         fleet_label:
+          description: Fleet name, for a fleet level.
           type: string
         fleet_uid:
+          description: FleetUID, for a fleet level.
           type: string
         inherited_var_count:
+          description: How many of those come from the nodes under it, which this one inherits from.
           type: integer
           format: int32
         type:
+          description: What this level of the hierarchy is, such as `app_vars` (project), `fleet_vars` or `device_vars`.
           type: string
         url:
+          description: Path to this level's environment variables page in the Notehub UI.
           type: string
           format: uri
         var_count:
+          description: Number of variables in this node and all nodes under it, including overridden ones.
           type: integer
           format: int32
         variables:
+          description: The variables set at this level.
           type: array
           items:
             $ref: '#/components/schemas/EnvVar'
@@ -7015,17 +7076,21 @@ components:
       type: object
       properties:
         key:
+          description: Variable name.
           type: string
         note:
           description: Optional free-form text for annotating the environment variable.
           type: string
           maxLength: 1024
         precedence:
+          description: Precedence of this value; a smaller number wins.
           type: integer
           format: int32
         used:
+          description: True if this value is the one the device uses; false if a higher-precedence value overrides it.
           type: boolean
         value:
+          description: Variable value.
           type: string
     EnvironmentVariables:
       type: object
@@ -7037,6 +7102,7 @@ components:
             maxLength: 1024
             type: string
         environment_variables:
+          description: Variable names and their values.
           type: object
           additionalProperties:
             type: string
@@ -7052,13 +7118,16 @@ components:
           maximum: 599
           minimum: 300
         debug:
+          description: Extra information to help debug the error.
           type: string
         details:
+          description: More detail about the error, such as the `transaction_id` to quote to support.
           type: object
         err:
           description: Human readable error message.
           type: string
         request:
+          description: The request path that caused the error.
           type: string
         status:
           description: Machine readable representation of the HTTP error code.
@@ -7070,6 +7139,9 @@ components:
     Event:
       type: object
       properties:
+        apn:
+          description: Cellular APN. Only available on _session.qo events.
+          type: string
         app:
           description: AppUID (globally unique)
           type: string
@@ -7079,6 +7151,21 @@ components:
           format: int32
           example: 2
           minimum: 0
+        batch_number:
+          description: The 1-based position of this event within its batch
+          type: integer
+          format: int64
+        batch_received:
+          description: The unix timestamp when the enclosing batch was received
+          type: number
+          format: double
+        batch_total:
+          description: The total number of events in the enclosing batch
+          type: integer
+          format: int64
+        bearer:
+          description: Network bearer. Only available on _session.qo events.
+          type: string
         best_country:
           description: Country
           type: string
@@ -7110,24 +7197,139 @@ components:
         body:
           description: A JSON object containing event details
           type: object
+          nullable: true
         bssid:
           description: BSSID. Only available on _session.qo events.
           type: string
+        bulk:
+          description: Whether the event originated from a bulk/binary data transfer. Not emitted by the events endpoints.
+          type: boolean
+        card_rcvd_bytes:
+          description: Bytes received by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_rcvd_bytes_secondary:
+          description: Bytes received by the Notecard over its secondary interface. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_rcvd_notes:
+          description: Notes received by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_sent_bytes:
+          description: Bytes sent by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_sent_bytes_secondary:
+          description: Bytes sent by the Notecard over its secondary interface. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_sent_notes:
+          description: Notes sent by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_tcp_sessions:
+          description: TCP sessions opened by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        card_tls_sessions:
+          description: TLS sessions opened by the Notecard during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        cellid:
+          description: Cell ID where the session originated. Only available on _session.qo events.
+          type: string
+        continuous:
+          description: Whether the device was using a continuous connection for this session
+          type: boolean
         deleted:
           description: |
             True if this event has been deleted. Only present when reading with a `cursor`.
           type: boolean
+        details:
+          description: Additional structured detail about the event, e.g. the text lines carried by a _health.qo event
+          type: object
+          nullable: true
         device:
           description: DeviceUID (globally unique)
           type: string
         environment:
           description: Routed environment variables beginning with "$". Only available on _session.qo events.
           type: object
+          additionalProperties:
+            type: string
+          nullable: true
+        err:
+          description: Error text associated with processing or routing this event, if any
+          type: string
         event:
           description: EventUID (globally unique)
           type: string
         file:
           description: The notefile associated with this event
+          type: string
+        firmware:
+          description: Device firmware version as an integer. Only available on _session.qo events.
+          type: integer
+          format: int64
+        firmware_host:
+          description: The host firmware version reported by the device
+          type: string
+        firmware_notecard:
+          description: The Notecard firmware version reported by the device
+          type: string
+        fleets:
+          description: Array of Fleet UIDs the device belonged to when the event was created
+          type: array
+          items:
+            type: string
+          nullable: true
+        hub_duration_secs:
+          description: Duration of the session in seconds. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_events_routed:
+          description: Number of events routed during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_last_work_done:
+          description: Unix timestamp of the last time work was done for this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_rcvd_bytes:
+          description: Bytes received by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_rcvd_notes:
+          description: Notes received by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_sent_bytes:
+          description: Bytes sent by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_sent_notes:
+          description: Notes sent by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_tcp_sessions:
+          description: TCP sessions opened by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_tls_sessions:
+          description: TLS sessions opened by Notehub during this session. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_wire_rcvd_bytes:
+          description: Raw bytes received by Notehub on the session's TCP/TLS connection, as measured by Notehub. Only available on _session.qo events.
+          type: integer
+          format: int64
+        hub_wire_sent_bytes:
+          description: Raw bytes sent by Notehub on the session's TCP/TLS connection, as measured by Notehub. Only available on _session.qo events.
+          type: integer
+          format: int64
+        iccid:
+          description: SIM ICCID. Only available on _session.qo events.
           type: string
         moved:
           description: The number of times the device was sensed to have moved between the last session and this session. Only available on _session.qo events.
@@ -7147,12 +7349,33 @@ components:
         payload:
           description: A base64-encoded binary payload
           type: string
+          format: byte
+        payload_length:
+          description: The size in bytes of the original payload. Set only when the payload was removed for storage reasons, in which case payload is absent.
+          type: integer
+          format: int64
         platform:
           description: Whether this is a platform event (administrative, e.g. _health.qo, _session.qo) rather than user data
+          type: boolean
+        power_charging:
+          description: Whether the device was charging. Only available on _session.qo events.
+          type: boolean
+        power_mah:
+          description: Milliamp-hours consumed. Only available on _session.qo events.
+          type: number
+          format: double
+        power_primary:
+          description: Whether the device was on primary battery power. Only available on _session.qo events.
+          type: boolean
+        power_usb:
+          description: Whether the device was on USB power. Only available on _session.qo events.
           type: boolean
         product:
           description: ProductUID (globally unique)
           type: string
+        queued:
+          description: Whether the note was still queued on the device when the event was created. Not emitted by the events endpoints.
+          type: boolean
         rat:
           description: Rat. Only available on _session.qo events.
           type: string
@@ -7184,6 +7407,11 @@ components:
         session:
           description: SessionUID (globally unique)
           type: string
+        session_began:
+          description: Unix timestamp of when the session began
+          type: integer
+          format: int64
+          example: 1656010061
         sinr:
           description: SINR. Only available on _session.qo events.
           type: integer
@@ -7197,6 +7425,9 @@ components:
           type: string
         ssid:
           description: SSID. Only available on _session.qo events.
+          type: string
+        status:
+          description: 'Routing status of the event: "success", "failure", or "in_progress". Not emitted by the events endpoints.'
           type: string
         temp:
           description: Device temperature. Only available on _session.qo events.
@@ -7261,6 +7492,8 @@ components:
           type: integer
           format: int64
           example: 1652709545
+        triangulate:
+          $ref: '#/components/schemas/Triangulation'
         updates:
           type: integer
           format: int32
@@ -7312,12 +7545,11 @@ components:
           example: 128
           minimum: 0
     Filter:
-      description: |
-        Filter applied to route data. Controls which notefiles are sent through the route.
+      description: Which notefiles' events the route sends. Omitted sends events from every notefile.
       type: object
       properties:
         files:
-          description: List of notefile names or patterns to filter on.
+          description: Notefile names to include or exclude, e.g. `sensors.qo`. Names must match exactly; wildcards aren't supported.
           type: array
           items:
             type: string
@@ -7325,13 +7557,17 @@ components:
             - env.qo
             - motion.qo
         system_notefiles:
-          description: Whether system notefiles should be included.
+          description: If true, system notefiles such as `_session.qo`, `_health.qo` and `_log.qo` are also included or excluded, per `type`.
           type: boolean
           example: false
         type:
-          description: Type of filter to apply (corresponds to `hublib.NotefileFilterType`).
+          description: |
+            How `files` is applied. Omitted means `all`, even if `files` is set.
+            - `all`: every notefile; `files` and `system_notefiles` are ignored
+            - `include`: only the notefiles in `files`
+            - `exclude`: every notefile except those in `files`
           type: string
-          example: inclusion
+          example: include
     Firmware:
       type: object
       properties:
@@ -7461,6 +7697,7 @@ components:
       type: object
       properties:
         secrets:
+          description: The project's secrets, without their values.
           type: array
           items:
             $ref: '#/components/schemas/ProjectSecret'
@@ -7472,20 +7709,25 @@ components:
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         token:
+          description: Bearer token sent in the `Authorization` header; omit for none. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Google Cloud Function trigger URL that events are POSTed to. Required.
           type: string
           format: uri
       additionalProperties: false
@@ -7510,27 +7752,32 @@ components:
       type: object
       properties:
         disable_http_headers:
+          description: If true, `http_headers` are not sent.
           type: boolean
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
-          description: If non-empty, applies only to the listed fleets.
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         http_headers:
+          description: Extra HTTP headers to send; values may contain placeholders. A `Content-Type` or `User-Agent` here replaces the default.
           type: object
           additionalProperties:
             type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: URL each event is POSTed to. Placeholders such as `[device]` are filled in per event. Required.
           type: string
           format: uri
       additionalProperties: false
@@ -7599,6 +7846,7 @@ components:
               description: Include project environment variables in the report
               type: boolean
             comment:
+              description: Optional free-form note.
               type: string
             device_activity:
               description: Include device activity data in the report
@@ -7620,6 +7868,7 @@ components:
               description: Select all devices in the project
               type: boolean
             comment:
+              description: Optional free-form note.
               type: string
             devices:
               description: Specific DeviceUIDs to include
@@ -7893,39 +8142,52 @@ components:
       type: object
       properties:
         broker:
+          description: Broker URL with scheme `mqtt`, `mqtts`, `tcp`, `ssl`, `ws` or `wss`, e.g. `mqtts://broker.example.com`. Required.
           type: string
         certificate:
+          description: PEM client certificate for TLS client authentication, used only with `key`. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         certificate_name:
+          description: Label for the certificate, such as its file name. Display only.
           type: string
         client_id:
+          description: MQTT client ID for the broker connection; omit for a per-route default. Must be unique among MQTT routes on the same broker and port.
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         key:
+          description: PEM private key for `certificate`. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         password:
+          description: Password for authenticating with the broker. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
           format: password
         port:
+          description: Broker port, e.g. `8883`. Required.
           type: string
         private_key_name:
+          description: Label for the private key, such as its file name. Display only.
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait when connecting to the broker or for it to acknowledge a publish. `0` or omitted uses 15.
           type: integer
           format: int32
         topic:
+          description: Topic each event is published to; placeholders such as `[device]` are filled in. Omitted uses `device/[device]`. `#` and `+` aren't allowed.
           type: string
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         username:
+          description: Username for authenticating with the broker.
           type: string
       additionalProperties: false
     Note:
@@ -7977,6 +8239,7 @@ components:
           description: Notefile id (e.g., "test.qi", "config.db").
           type: string
         notes:
+          description: The notes in the notefile. Empty for `.qo` notefiles.
           type: array
           items:
             $ref: '#/components/schemas/Note'
@@ -8070,7 +8333,7 @@ components:
             - `snowflake` (`snowflake`); `snowpipe-streaming` (`snowpipe_streaming`)
             - `s3-archive` (`s3archive`)
             - `slack-bearer`, `slack-webhook` (`slack`)
-            - `radnote-radresp-fixed-survey`, `radnote-radresp-field-survey`, `radnote-radresp-mobile-survey`, `radnote-radresp-mobile-equipment-survey`, `radnote-missionedge-fixed-survey` (`radnote`)
+            - `radnote-radresp-fixed-survey`, `radnote-radresp-field-survey`, `radnote-radresp-mobile-equipment-survey`, `radnote-missionedge-fixed-survey` (`radnote`)
             - `thingworx`, `twilio`, `datacake`, `blynk`, `qubitro` (object of the same name)
           type: string
         uid:
@@ -8088,7 +8351,7 @@ components:
         label:
           description: Route name.
           type: string
-          default: success route
+          example: success route
         modified:
           description: When the route was last changed.
           type: string
@@ -8097,11 +8360,11 @@ components:
         type:
           description: Route type; see `NotehubRoute.type`.
           type: string
-          default: http
+          example: http
         uid:
           description: RouteUID.
           type: string
-          default: route:8d65a087d5d290ce5bdf03aeff2becc0
+          example: route:8d65a087d5d290ce5bdf03aeff2becc0
     OAuth2Error:
       type: object
       properties:
@@ -8260,66 +8523,85 @@ components:
       type: object
       properties:
         alias:
+          description: Name Notecards pass as `route` in `web.get`, `web.post` and other `web.*` requests to use this route. Required.
           type: string
         fleets:
+          description: 'Has no effect: any device in the project can use the alias.'
           type: array
           items:
             type: string
         http_headers:
+          description: HTTP headers added to each proxied request; values may contain placeholders. A `User-Agent` here replaces the default.
           type: object
           additionalProperties:
             type: string
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Base URL for `web.*` requests; the request's `name` is appended. Required.
           type: string
           format: uri
       additionalProperties: false
     QubitroRoute:
+      description: Settings for a Qubitro route. Devices are identified by the `qubitro_device_id` environment variable, else serial number, else DeviceUID.
       type: object
       properties:
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         project_id:
+          description: Qubitro project ID, sent in the `projectId` header. Required.
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         webhook_signing_key:
+          description: Qubitro webhook signing key. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
       additionalProperties: false
     RadRoute:
+      description: Settings for RadNote routes to RadResponder or MissionEdge. Only `_air.qo` events are sent (`_track.qo` for the mobile equipment survey).
       type: object
       properties:
         client_id:
+          description: OAuth2 client ID for the RadResponder API. Required.
           type: string
         client_secret:
+          description: OAuth2 client secret for the RadResponder API. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
           format: password
         data_feed_key:
+          description: RadResponder data feed key. Required for `radnote-radresp-fixed-survey` and `radnote-missionedge-fixed-survey`.
           type: string
         event_id:
+          description: RadResponder event ID the surveys belong to. Required for `radnote-radresp-field-survey` and `radnote-radresp-mobile-equipment-survey`.
           type: integer
           format: int32
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         test_api:
+          description: If true, send to RadResponder's testing API instead of production.
           type: boolean
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
       additionalProperties: false
@@ -8342,6 +8624,7 @@ components:
       type: object
       properties:
         repositories:
+          description: The repositories, without archive stats.
           type: array
           items:
             $ref: '#/components/schemas/Repository'
@@ -8378,8 +8661,7 @@ components:
         ttl_seconds:
           description: |
             Requested credential lifetime in seconds. Clamped server-side to
-            [60, 3600], or to [60, 900] for a scoped token. Defaults to 900
-            (15 minutes) if omitted.
+            [60, 900]. Defaults to 900 (15 minutes) if omitted.
           type: integer
           format: int32
           default: 900
@@ -8432,7 +8714,6 @@ components:
         - developer
         - viewer
         - support
-        - null
       nullable: true
     RouteLog:
       type: object
@@ -8463,65 +8744,89 @@ components:
           description: The URL the event was sent to.
           type: string
     RouteTransformSettings:
-      description: |
-        Settings for transforming route payloads before delivery. Supports format
-        selection and JSONata-based transformations.
+      description: How each event is shaped before the route delivers it.
       type: object
       properties:
         format:
-          description: Output format for transformed data (e.g., "json", "xml", "text").
+          description: |
+            How each event is shaped. Omitted sends the full event JSON.
+            - `flatten`: the full event with nested keys flattened to one level
+            - `simple`: an array of `{key, value, lat, lon, epoch}` objects, one per `body` field
+            - `bridge`: the format the Azure IoT Central Device Bridge expects
+            - `body`: only the note's `body`
+            - `payload`: only the note's `payload`, as base64 text
+            - `text`: `{"text": "<body as a JSON string>"}`
+            - `jsonata`: the output of `jsonata`
           type: string
-          example: json
+          example: flatten
         jsonata:
-          description: JSONata expression used to transform the data payload (outgoing).
+          description: JSONata expression whose output is delivered instead of the event, when `format` is `jsonata`. On proxy routes, it reshapes the request body.
           type: string
           example: $.body.data
         jsonata_in:
-          description: JSONata expression used to transform the data payload (incoming).
+          description: "Proxy routes only: JSONata expression applied to a JSON response before it's returned to the Notecard, when `format` is `jsonata`."
           type: string
           example: $.body.data
     S3ArchiveRoute:
       type: object
       properties:
         archive_count_exceeds:
+          description: Upload a folder once it holds this many events. `0` uses 1000; max 25000. This or `archive_every_mins` is required.
           type: integer
           format: int32
         archive_every_mins:
+          description: Upload a folder once its oldest event is this many minutes old. `0` uses 1440 (a day); max 10080.
           type: integer
           format: int32
         archive_id:
+          description: Short name for this archive, e.g. `airnote`; available as `[id]` in `file_folder`. Required.
           type: string
         bucket_endpoint:
+          description: S3-compatible service endpoint, e.g. for Backblaze B2. Use `(default)` for AWS S3. Required.
           type: string
         bucket_name:
+          description: Bucket to upload to; created if it doesn't exist. Required.
           type: string
         bucket_region:
+          description: Bucket region, e.g. `us-east-1`. Required.
           type: string
         file_access:
+          description: '`private` or `public-read`. Required, but currently not applied to uploaded files.'
           type: string
         file_folder:
+          description: Folder template for uploads, e.g. `[id]/[year]-[month]/[device]`. Also supports `[day]`, `[hour]`, `[file]` and `[sn]`. Required.
           type: string
         file_format:
+          description: |
+            Layout of each uploaded file. Required.
+            - `array`: a JSON array of events
+            - `ndjson`: one JSON event per line
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         key_id:
+          description: Access key ID with permission to upload to the bucket. Required.
           type: string
         key_secret:
+          description: Secret access key for `key_id`. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         throttle_ms:
+          description: Has no effect for this route type.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for each event to be accepted for archiving. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: Has no effect for this route type.
           type: string
           format: uri
       additionalProperties: false
@@ -8618,7 +8923,6 @@ components:
           format: date-time
       required:
         - type
-        - updatedAt
     SimUsage:
       type: object
       properties:
@@ -8649,6 +8953,7 @@ components:
           description: Exact UTF-8 document. Always present, including for an empty document.
           type: string
         created_at:
+          description: When the skill was created.
           type: string
           format: date-time
         kinds:
@@ -8659,6 +8964,7 @@ components:
         links:
           $ref: '#/components/schemas/SkillLinks'
         name:
+          description: Skill name, a relative `.md` path such as `references/devices.md`.
           type: string
           example: references/devices.md
         revision:
@@ -8669,6 +8975,7 @@ components:
           type: integer
           format: int64
         updated_at:
+          description: When the skill was last changed.
           type: string
           format: date-time
       required:
@@ -8700,14 +9007,18 @@ components:
           description: Always true for a successful response; no silent truncation.
           type: boolean
         project_uid:
+          description: ProjectUID of the project the skills were read for.
           type: string
         set_revision:
+          description: Opaque token for this set of skills; it changes when any skill changes.
           type: string
         skills:
+          description: The skills, with content only when `includeContent=true`.
           type: array
           items:
             $ref: '#/components/schemas/SkillSummary'
         total:
+          description: Number of skills.
           type: integer
           format: int64
       required:
@@ -8724,6 +9035,7 @@ components:
           description: Exact Markdown when includeContent=true; present even when empty. Otherwise omitted.
           type: string
         created_at:
+          description: When the skill was created.
           type: string
           format: date-time
         kinds:
@@ -8734,6 +9046,7 @@ components:
         links:
           $ref: '#/components/schemas/SkillLinks'
         name:
+          description: Skill name, a relative `.md` path such as `references/devices.md`.
           type: string
           example: references/devices.md
         revision:
@@ -8744,6 +9057,7 @@ components:
           type: integer
           format: int64
         updated_at:
+          description: When the skill was last changed.
           type: string
           format: date-time
       required:
@@ -8775,6 +9089,11 @@ components:
       type: object
       properties:
         outcome:
+          description: |
+            What the write did.
+            - `created`: a new skill was created
+            - `updated`: an existing skill was replaced
+            - `unchanged`: the skill already had this content and kinds
           type: string
           enum:
             - created
@@ -8812,28 +9131,36 @@ components:
       type: object
       properties:
         bearer:
+          description: Slack token used to call `chat.postMessage`. Required for `slack-bearer`. Returned as `(omitted)`; must be sent again on every update.
           type: string
         blocks:
+          description: 'Block Kit JSON: a blocks array or Block Kit Builder''s `{"blocks": [...]}` object, with placeholders filled in.'
           type: string
         channel:
+          description: Slack channel to post to; placeholders are filled in per event. Required for `slack-bearer`; ignored by `slack-webhook`.
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         text:
+          description: Message text; placeholders such as `[.body.temp]` are filled in per event. `text` or `blocks` is required.
           type: string
         throttle_ms:
+          description: Has no effect for this route type.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         webhook_url:
+          description: Slack incoming webhook URL. Required for `slack-webhook`. Returned as `(omitted)`; must be sent again on every update.
           type: string
           format: uri
       additionalProperties: false
@@ -8858,81 +9185,105 @@ components:
       required:
         - url
     SnowflakeRoute:
+      description: Settings for a Snowflake route. `transform.format` must be `jsonata` with `transform.jsonata` set; its output is posted to the Snowflake SQL API.
       type: object
       properties:
         account_name:
+          description: Snowflake account name within the organization. Required.
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         organization_name:
+          description: Snowflake organization name; with `account_name` it forms `https://<org>-<account>.snowflakecomputing.com`. Required.
           type: string
         pem:
+          description: The user's unencrypted PKCS#8 RSA private key, in PEM format. Required on create. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         private_key_name:
+          description: Label for the private key, such as its file name. Display only.
           type: string
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         user_name:
+          description: Snowflake user that Notehub authenticates as, using key-pair JWT. Required.
           type: string
       additionalProperties: false
     SnowpipeStreamingRoute:
+      description: Settings for a Snowpipe Streaming route. Needs `transform.format` `jsonata` and `transform.jsonata`; its output must be a JSON object, which becomes one row.
       type: object
       properties:
         account_name:
+          description: Snowflake account name within the organization. Required.
           type: string
         database_name:
+          description: Snowflake database that contains the pipe. Required.
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         organization_name:
+          description: Snowflake organization name; with `account_name` it forms `https://<org>-<account>.snowflakecomputing.com`. Required.
           type: string
         pem:
+          description: The user's unencrypted PKCS#8 RSA private key, in PEM format. Required on create. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         pipe_name:
+          description: Snowpipe Streaming pipe that ingests the rows. Required.
           type: string
         private_key_name:
+          description: Label for the private key, such as its file name. Display only.
           type: string
         schema_name:
+          description: Schema that contains the pipe. Required.
           type: string
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         user_name:
+          description: Snowflake user that Notehub authenticates as, using key-pair JWT. Required.
           type: string
       additionalProperties: false
     ThingworxRoute:
       type: object
       properties:
         app_key:
+          description: ThingWorx application key, sent in the `appKey` header. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         transform:
           $ref: '#/components/schemas/RouteTransformSettings'
         url:
+          description: ThingWorx URL that events are POSTed to. Required.
           type: string
           format: uri
       additionalProperties: false
@@ -8990,6 +9341,94 @@ components:
         zone:
           description: Timezone name
           type: string
+    Triangulation:
+      description: Radio scan data used to derive the tri_* location fields. Only available on _session.qo events.
+      type: object
+      properties:
+        cell_towers:
+          type: array
+          items:
+            $ref: '#/components/schemas/TriangulationCellTower'
+        gps:
+          type: array
+          items:
+            $ref: '#/components/schemas/TriangulationGps'
+        wifi_access_points:
+          type: array
+          items:
+            $ref: '#/components/schemas/TriangulationWifiAccessPoint'
+      nullable: true
+    TriangulationCellTower:
+      type: object
+      properties:
+        asu:
+          type: integer
+          format: int32
+        cell_id:
+          type: integer
+          format: int64
+        location_area_code:
+          description: Location area code (GSM/WCDMA) or tracking area code (LTE)
+          type: integer
+          format: int64
+        mobile_country_code:
+          type: integer
+          format: int32
+        mobile_network_code:
+          type: integer
+          format: int32
+        psc:
+          description: Primary scrambling code (WCDMA) or physical cell ID (LTE)
+          type: integer
+          format: int32
+        radio_type:
+          description: Radio access technology, e.g. "lte" or "gsm"
+          type: string
+        signal_strength:
+          description: Signal strength in dBm
+          type: integer
+          format: int32
+        time:
+          description: Unix timestamp of the scan
+          type: integer
+          format: int64
+    TriangulationGps:
+      type: object
+      properties:
+        age:
+          type: integer
+          format: int64
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        timestamp:
+          type: integer
+          format: int64
+    TriangulationWifiAccessPoint:
+      type: object
+      properties:
+        channel:
+          type: integer
+          format: int32
+        frequency:
+          type: integer
+          format: int32
+        mac_address:
+          description: BSSID of the access point
+          type: string
+        signal_strength:
+          description: Signal strength in dBm
+          type: integer
+          format: int32
+        ssid:
+          type: string
+        time:
+          description: Unix timestamp of the scan
+          type: integer
+          format: int64
     TwilioNotification:
       type: object
       properties:
@@ -9014,27 +9453,35 @@ components:
       type: object
       properties:
         account_sid:
+          description: Twilio Account SID. Required.
           type: string
         auth_token:
+          description: Twilio auth token. Required. Returned as `(omitted)`; send `(omitted)` to keep the stored value.
           type: string
           format: password
         filter:
           $ref: '#/components/schemas/Filter'
         fleets:
+          description: FleetUIDs to send events from. Omit for all fleets; on create, `[]` sends none. Unknown UIDs are dropped.
           type: array
           items:
             type: string
         from:
+          description: Sending number in E.164 format, e.g. `+15551234567`, or a placeholder filled in per event. Required; must differ from `to`.
           type: string
         message:
+          description: SMS text; placeholders such as `[.body.temp]` are filled in per event. A delivery fails if the text is empty.
           type: string
         throttle_ms:
+          description: Minimum milliseconds between deliveries on this route; extra events wait their turn. `0` or omitted means no limit.
           type: integer
           format: int32
         timeout:
+          description: Seconds to wait for the destination to respond. `0` or omitted uses 15.
           type: integer
           format: int32
         to:
+          description: Recipient number in E.164 format, e.g. `+15551234567`, or a placeholder such as `[$phone]` filled in per event. Required.
           type: string
       additionalProperties: false
     UpdateHostFirmwareRequest:
@@ -9111,6 +9558,7 @@ components:
           type: string
           example: GET
         period:
+          description: Start of the period this data point covers.
           type: string
           format: date-time
           example: 2025-07-23T00:00:00Z
@@ -9130,6 +9578,7 @@ components:
           type: integer
           format: int64
         downlink_bytes:
+          description: Bytes the devices received in the period.
           type: integer
           format: int64
           example: 524288
@@ -9142,14 +9591,17 @@ components:
           type: integer
           format: int64
         period:
+          description: Start of the period this data point covers.
           type: string
           format: date-time
           example: 2025-07-23T00:00:00Z
         total_bytes:
+          description: Bytes sent and received in the period.
           type: integer
           format: int64
           example: 1048576
         uplink_bytes:
+          description: Bytes the devices sent in the period.
           type: integer
           format: int64
           example: 524288
@@ -9173,9 +9625,11 @@ components:
           format: int64
           example: 10
         device:
+          description: DeviceUID, when grouped by device.
           type: string
           example: dev:123456789012345
         fleet:
+          description: FleetUID, when grouped by fleet.
           type: string
           example: fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d
         notefiles:
@@ -9189,6 +9643,7 @@ components:
             format: int64
             type: integer
         period:
+          description: Start of the period this data point covers.
           type: string
           format: date-time
           example: 2025-07-23T00:00:00Z
@@ -9237,6 +9692,7 @@ components:
       type: object
       properties:
         data:
+          description: One data point per period and group.
           type: array
           items:
             $ref: '#/components/schemas/UsageEventsData'
@@ -9254,10 +9710,12 @@ components:
           example: 342.5
           nullable: true
         failed_routes:
+          description: Number of failed attempts to send events to routes.
           type: integer
           format: int64
           example: 4
         period:
+          description: Start of the period this data point covers.
           type: string
           format: date-time
           example: 2025-07-23T00:00:00Z
@@ -9266,10 +9724,12 @@ components:
           type: string
           example: route:cbd20093cba58392c9f9bbdd0cdeb1a0
         successful_routes:
+          description: Number of successful attempts to send events to routes.
           type: integer
           format: int64
           example: 38
         total_routes:
+          description: Total attempts to send events to routes.
           type: integer
           format: int64
           example: 42
@@ -9282,6 +9742,7 @@ components:
       type: object
       properties:
         device:
+          description: DeviceUID, when grouped by device.
           type: string
           example: dev:123456789012345
         first_sync_sessions:
@@ -9290,13 +9751,16 @@ components:
           format: int64
           example: 2
         fleet:
+          description: FleetUID, when grouped by fleet.
           type: string
           example: fleet:1042ddc5-3b2c-4cec-b1fb-d3040538094d
         period:
+          description: Start of the period this data point covers.
           type: string
           format: date-time
           example: 2025-07-23T00:00:00Z
         sessions:
+          description: Number of sessions in the period.
           type: integer
           format: int64
           example: 12
@@ -9317,10 +9781,12 @@ components:
           example: 3
           nullable: true
         total_bytes:
+          description: Bytes sent and received in those sessions.
           type: integer
           format: int64
           example: 1048576
         total_devices:
+          description: Number of devices with sessions in the period.
           type: integer
           format: int64
           example: 1
@@ -9378,8 +9844,8 @@ components:
           type: string
         transform:
           description: |
-            JSONata expression applied to the event, with the post under `body`. Its output replaces the
-            event and must set `body`. `$doNotRoute()` drops it.
+            JSONata run on the event, with the post in `body`. Its output must set `body` and replaces
+            the event (`when` kept if unset). `$doNotRoute()` drops it.
           type: string
   headers:
     HasMoreHeader:
@@ -9821,8 +10287,6 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/Monitor'
-            required:
-              - monitors
     NoteResponse:
       description: The response body from a note endpoint.
       content:
