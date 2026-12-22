@@ -657,67 +657,6 @@ paths:
       x-custom-attributes:
         permission: create
         resource: blues:resources:app:APPSERIAL:notes
-  /v1/products/{productUID}/webhooks/{webhookUID}/settings:
-    get:
-      operationId: GetWebhookSettingsByProduct
-      summary: Get a webhook by ProductUID
-      description: |
-        Get one webhook's settings, like `GetWebhook`, but addressed by ProductUID instead of the
-        project.
-
-        Requires the Owner or Developer role. Returns 500, not 404, if the webhook doesn't exist.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      responses:
-        '200':
-          description: Webhook settings retrieved successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WebhookSettings'
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
-    put:
-      operationId: UpdateWebhookSettingsByProduct
-      summary: Update a webhook by ProductUID
-      description: |
-        Replace a webhook's settings, like `UpdateWebhook`, but addressed by ProductUID. Creates the
-        webhook if it doesn't exist.
-
-        Requires the Owner or Developer role. Returns 400 if the ID has characters other than letters, digits, `-` and
-        `_`.
-      parameters:
-        - $ref: '#/components/parameters/productUIDParam'
-        - $ref: '#/components/parameters/webhookUIDParam'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            example:
-              disabled: false
-              transform: '{"device":body.end_device_ids.dev_eui,"sn":body.end_device_ids.device_id,"body":body.uplink_message.decoded_payload,"details":body}'
-            schema:
-              $ref: '#/components/schemas/WebhookSettings'
-      responses:
-        '200':
-          description: Webhook settings updated successfully
-        default:
-          $ref: '#/components/responses/ErrorResponse'
-      security:
-        - personalAccessToken: []
-      tags:
-        - webhook
-      x-custom-attributes:
-        permission: update
-        resource: blues:resources:app:APPSERIAL:settings
   /v1/projects:
     get:
       operationId: GetProjects
@@ -5021,7 +4960,6 @@ paths:
       description: |
         Create an inbound webhook that outside services post to with `CreateWebhookEventByProduct`.
         Its events go to the notefile `<webhookUID>.qo` unless its JSONata `transform` sets `file`.
-        Use a lower-case ID; the event endpoints look it up in lower case.
 
         Requires the Owner or Developer role. Returns 409 if the ID is taken, and 400 if it has characters other than
         letters, digits, `-` and `_`.
@@ -5093,7 +5031,7 @@ components:
       schema:
         type: string
     compressionParam:
-      description: '`gzip` sends an NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, a stream is sent with `Content-Encoding: gzip` when `Accept-Encoding` lists gzip. Requests that send cookies are never compressed, and get a 400 for `compression=gzip`. The 500 MB cap counts rows before compression.'
+      description: '`gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV.'
       in: query
       name: compression
       required: false
@@ -5768,7 +5706,7 @@ components:
         format: int64
         minimum: 0
     streamSelectFieldsParam:
-      description: Comma-separated fields to keep in each NDJSON or CSV row. Dot paths reach into objects.
+      description: Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV.
       in: query
       name: selectFields
       required: false
@@ -5825,13 +5763,13 @@ components:
       schema:
         type: string
     webhookUIDParam:
-      description: Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+      description: Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
+      example: ttn-uplink
       in: path
       name: webhookUID
       required: true
       schema:
         type: string
-        example: ttn-uplink
     XAuthTokenHeader:
       description: The device's PIN, used instead of an API token.
       in: header
@@ -9995,8 +9933,8 @@ components:
           type: string
         transform:
           description: |
-            JSONata expression applied to the event, with the post under `body`. Its output replaces the
-            event and must set `body`. `$doNotRoute()` drops it.
+            JSONata run on the event, with the post in `body`. Its output must set `body` and replaces
+            the event (`when` kept if unset). `$doNotRoute()` drops it.
           type: string
   headers:
     HasMoreHeader:
