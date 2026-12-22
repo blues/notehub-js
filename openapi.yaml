@@ -1010,6 +1010,8 @@ paths:
         - $ref: '#/components/parameters/hostFirmwareParam'
         - $ref: '#/components/parameters/productUIDQueryParam'
         - $ref: '#/components/parameters/skuParam'
+        - $ref: '#/components/parameters/streamSelectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/DevicesResponse'
@@ -2079,6 +2081,8 @@ paths:
         - $ref: '#/components/parameters/startDateParam'
         - $ref: '#/components/parameters/endDateParam'
         - $ref: '#/components/parameters/firstSyncParam'
+        - $ref: '#/components/parameters/streamSelectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/SessionResponse'
@@ -2468,6 +2472,7 @@ paths:
         - $ref: '#/components/parameters/sessionUIDFilterParam'
         - $ref: '#/components/parameters/eventUIDFilterQueryParam'
         - $ref: '#/components/parameters/selectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/EventsResponse'
@@ -2912,6 +2917,8 @@ paths:
         - $ref: '#/components/parameters/hostFirmwareParam'
         - $ref: '#/components/parameters/productUIDQueryParam'
         - $ref: '#/components/parameters/skuParam'
+        - $ref: '#/components/parameters/streamSelectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/DevicesResponse'
@@ -3068,6 +3075,7 @@ paths:
         - $ref: '#/components/parameters/sessionUIDFilterParam'
         - $ref: '#/components/parameters/eventUIDFilterQueryParam'
         - $ref: '#/components/parameters/selectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/EventsResponse'
@@ -3715,6 +3723,70 @@ paths:
     parameters:
       - $ref: '#/components/parameters/projectOrProductUIDParam'
       - $ref: '#/components/parameters/productUIDParam'
+  /v1/projects/{projectOrProductUID}/route-logs:
+    get:
+      operationId: GetRouteLogs
+      summary: List a project's route logs
+      description: |
+        List a project's route logs: each attempt to send one of its events to a route, with
+        status, response and duration. For one route with more filters, use
+        `GetRouteLogsByRoute`, and for one event, `GetRouteLogsByEvent`. A route log is removed
+        with its event, and cursor reads don't report the removal.
+
+        Paginated, newest first, or oldest first with `cursor`. Returns 404 if `routeUID` names
+        no route.
+      parameters:
+        - $ref: '#/components/parameters/projectOrProductUIDParam'
+        - $ref: '#/components/parameters/pageSizeParam'
+        - $ref: '#/components/parameters/pageNumParam'
+        - $ref: '#/components/parameters/cursorParam'
+        - name: routeUID
+          in: query
+          description: Only this route's logs, e.g. `route:cbd20093cba58392c9f9bbdd0cdeb1a0`, or a route log's `route_uid`.
+          required: false
+          schema:
+            type: string
+        - $ref: '#/components/parameters/deviceUIDParamQuery'
+        - $ref: '#/components/parameters/streamSelectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
+      responses:
+        '200':
+          description: Successful operation
+          headers:
+            X-Has-More:
+              $ref: '#/components/headers/HasMoreHeader'
+            X-Next-Cursor:
+              $ref: '#/components/headers/NextCursorHeader'
+          content:
+            application/gzip:
+              schema:
+                description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+                type: string
+                format: binary
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RouteLog'
+            application/x-ndjson:
+              schema:
+                description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
+                type: string
+                format: binary
+            text/csv:
+              schema:
+                description: CSV with a header line, quoted per RFC 4180. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, the first columns are `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and rows run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
+                type: string
+                format: binary
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+      security:
+        - personalAccessToken: []
+      tags:
+        - route
+      x-custom-attributes:
+        permission: read
+        resource: blues:resources:app:APPSERIAL:routes
   /v1/projects/{projectOrProductUID}/routes:
     get:
       operationId: GetRoutes
@@ -4200,6 +4272,8 @@ paths:
         - $ref: '#/components/parameters/firstSyncParam'
         - $ref: '#/components/parameters/deviceUIDParamQuery'
         - $ref: '#/components/parameters/fleetUIDsQueryParam'
+        - $ref: '#/components/parameters/streamSelectFieldsParam'
+        - $ref: '#/components/parameters/compressionParam'
       responses:
         '200':
           $ref: '#/components/responses/SessionResponse'
@@ -4956,6 +5030,15 @@ components:
       required: true
       schema:
         type: string
+    compressionParam:
+      description: '`gzip` sends the NDJSON or CSV stream as a gzip file (`application/gzip`). Without it, streams use `Content-Encoding: gzip` when `Accept-Encoding` lists gzip, except for requests with cookies, which are never compressed. The 500 MB limit counts bytes before compression. Returns 400 when sent with cookies, with `format=csv` on events, or without an `Accept` that asks for NDJSON or CSV.'
+      in: query
+      name: compression
+      required: false
+      schema:
+        type: string
+        enum:
+          - gzip
     cursorParam:
       description: Read in ascending modification order. Start with `0` for the beginning, or a Unix time in microseconds (inclusive), e.g. now minus 30 days. To resume, pass back `next_cursor` or `X-Next-Cursor` unchanged; its `.N` suffix ensures no row repeats or is skipped.
       in: query
@@ -5255,7 +5338,7 @@ components:
     formatParam:
       description: |
         Response format.
-        - `json`: a JSON object with `events`
+        - `json`: a JSON object with `events`, unless `Accept` asks for NDJSON or CSV
         - `csv`: CSV, with the columns in `selectFields`
       in: query
       name: format
@@ -5622,6 +5705,13 @@ components:
         type: integer
         format: int64
         minimum: 0
+    streamSelectFieldsParam:
+      description: Comma-separated fields to keep in each NDJSON or CSV row. Dot paths select nested fields. Returns 400 when sent without an `Accept` that asks for NDJSON or CSV.
+      in: query
+      name: selectFields
+      required: false
+      schema:
+        type: string
     systemFilesOnlyParam:
       description: If true, return only events from system notefiles, such as `_session.qo` and `_health.qo`.
       in: query
@@ -9952,6 +10042,11 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/json:
           schema:
             type: object
@@ -9969,6 +10064,16 @@ components:
             required:
               - devices
               - has_more
+        application/x-ndjson:
+          schema:
+            description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`. A filtered read doesn't report devices that stop matching.
+            type: string
+            format: binary
+        text/csv:
+          schema:
+            description: CSV with a header line, quoted per RFC 4180. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, the first columns are `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and rows run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`. A filtered read doesn't report devices that stop matching.
+            type: string
+            format: binary
     EnvironmentVariablesResponse:
       description: The response body from an environment variables request.
       content:
@@ -10052,6 +10157,11 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/json:
           schema:
             type: object
@@ -10108,8 +10218,14 @@ components:
                 updates: 1
                 when: 1656010061
             has_more: true
+        application/x-ndjson:
+          schema:
+            description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
+            type: string
+            format: binary
         text/csv:
           schema:
+            description: "`format=csv` returns the columns in `selectFields`, or every event field. `Accept: text/csv` streams CSV with a header line, quoted per RFC 4180. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, the first columns are `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and rows run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`."
             type: string
             format: binary
           example: |
@@ -10320,6 +10436,11 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/json:
           schema:
             type: object
@@ -10392,6 +10513,16 @@ components:
                 voltage: 4.174
                 when: 1667251044
                 work: 1667251046
+        application/x-ndjson:
+          schema:
+            description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
+            type: string
+            format: binary
+        text/csv:
+          schema:
+            description: CSV with a header line, quoted per RFC 4180. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, the first columns are `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and rows run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
+            type: string
+            format: binary
     UsageApiResponse:
       description: Response body for Notehub API request usage
       content:
