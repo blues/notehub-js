@@ -4886,7 +4886,6 @@ paths:
       description: |
         Create an inbound webhook that outside services post to with `CreateWebhookEventByProduct`.
         Its events go to the notefile `<webhookUID>.qo` unless its JSONata `transform` sets `file`.
-        Use a lower-case ID; the event endpoints look it up in lower case.
 
         Requires the Owner or Developer role. Returns 409 if the ID is taken, and 400 if it has characters other than
         letters, digits, `-` and `_`.
@@ -5674,7 +5673,7 @@ components:
       schema:
         type: string
     webhookUIDParam:
-      description: Webhook ID, e.g. `ttn-uplink`. Use lower case. List with `GetWebhooks`.
+      description: Webhook ID, e.g. `ttn-uplink`. List with `GetWebhooks`.
       example: ttn-uplink
       in: path
       name: webhookUID
