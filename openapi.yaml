@@ -323,20 +323,6 @@ paths:
                         total_event_capacity_used:
                           type: integer
                           format: int64
-                        plan:
-                          type: string
-                          enum: [essentials, enterprise]
-                          description: |
-                            The period the day belongs to. On an `enterprise` day the balance is what is
-                            left of that Enterprise agreement's event capacity (negative once in
-                            overage); on an `essentials` day it is the Essentials event balance.
-                        agreement_uid:
-                          type: string
-                          description: The Enterprise agreement covering the day. Absent on `essentials` days.
-                        overage:
-                          type: integer
-                          format: int64
-                          description: Events used that day beyond the Enterprise agreement's capacity.
                       required:
                         - remaining_event_capacity
                         - total_event_capacity_used
