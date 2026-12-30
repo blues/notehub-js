@@ -4600,15 +4600,16 @@ paths:
       operationId: QueryProjectSql
       summary: Run a SQL query on a project
       description: |
-        Run one read-only ClickHouse SQL query on the project's `_events`, `_sessions`,
-        `_route_logs` and `_devices` tables and stream the rows as CSV or NDJSON, chosen by `Accept`.
+        Run one read-only SQL query on a project's data and stream the rows as CSV or NDJSON, chosen
+        by `Accept`. Use the dialect in the project's `sql_type` (`GetProject`). `SHOW TABLES` and
+        `DESCRIBE TABLE <name>` list the tables and their columns.
 
-        Returns 400 with `clickhouse_code` if ClickHouse rejects the query, plus `limit` if it hit a
-        resource limit; read less and retry. An error after rows start streaming is in the 200 body.
+        Returns 400 if the query is rejected, with `limit` if it hit a resource limit; read less and
+        retry. An error after rows start streaming is in the 200 body.
       parameters:
         - $ref: '#/components/parameters/projectOrProductUIDParam'
       requestBody:
-        description: One ClickHouse `SELECT` statement, e.g. `SELECT count() FROM _events`.
+        description: One read-only SQL statement, in the dialect named by the project's `sql_type`.
         required: true
         content:
           text/plain:
