@@ -3758,16 +3758,16 @@ paths:
             X-Next-Cursor:
               $ref: '#/components/headers/NextCursorHeader'
           content:
-            application/gzip:
-              schema:
-                description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
-                type: string
-                format: binary
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/RouteLog'
+            application/gzip:
+              schema:
+                description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+                type: string
+                format: binary
             application/x-ndjson:
               schema:
                 description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
@@ -10042,11 +10042,6 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
-        application/gzip:
-          schema:
-            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
-            type: string
-            format: binary
         application/json:
           schema:
             type: object
@@ -10064,6 +10059,11 @@ components:
             required:
               - devices
               - has_more
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/x-ndjson:
           schema:
             description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`. A filtered read doesn't report devices that stop matching.
@@ -10157,11 +10157,6 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
-        application/gzip:
-          schema:
-            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
-            type: string
-            format: binary
         application/json:
           schema:
             type: object
@@ -10218,6 +10213,11 @@ components:
                 updates: 1
                 when: 1656010061
             has_more: true
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/x-ndjson:
           schema:
             description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
@@ -10436,11 +10436,6 @@ components:
         X-Next-Cursor:
           $ref: '#/components/headers/NextCursorHeader'
       content:
-        application/gzip:
-          schema:
-            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
-            type: string
-            format: binary
         application/json:
           schema:
             type: object
@@ -10513,6 +10508,11 @@ components:
                 voltage: 4.174
                 when: 1667251044
                 work: 1667251046
+        application/gzip:
+          schema:
+            description: The NDJSON or CSV stream as a gzip file, for `compression=gzip`.
+            type: string
+            format: binary
         application/x-ndjson:
           schema:
             description: One JSON object per line. Without `cursor`, one page, which can hold fewer rows than `pageSize` even when more follow. With `cursor`, rows start with `_cursor` (the row's position), `_uid` (its ID) and `_deleted`, and run until they catch up with the latest changes, unless cut at `pageSize`, if sent, or about 500 MB. To continue, ask again from the last `_cursor`. Streams send no `X-Next-Cursor` or `X-Has-More`.
